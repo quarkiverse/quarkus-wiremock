@@ -21,11 +21,12 @@ import io.quarkus.test.common.WithTestResourceRepeatable;
  * so test classes that carry it with the same {@code restClient()} value still share a single Quarkus application
  * instance between them (no restart in between).
  * <p>
- * Since Quarkus 3.40 / 4.0 (see <a href="https://github.com/quarkusio/quarkus/pull/58225">quarkusio/quarkus#58225</a>),
- * Quarkus discovers meta-annotations like this one anywhere in the test source tree, not only on the running test's
- * own class hierarchy &mdash; but a restricted scope such as this one is only ever honored <em>inside</em> that
+ * Since Quarkus 4.1 (see <a href="https://github.com/quarkusio/quarkus/pull/58225">quarkusio/quarkus#58225</a>), Quarkus
+ * discovers meta-annotations like this one anywhere in the test source tree, not only on the running test's own
+ * class hierarchy &mdash; but a restricted scope such as this one is only ever honored <em>inside</em> that
  * hierarchy, so placing {@code @ConnectWireMock} on an unrelated holder or base class elsewhere in the module has no
- * effect on classes outside its own hierarchy. This matches the behavior {@code @ConnectWireMock} has always had.
+ * effect on classes outside its own hierarchy. This matches the behavior {@code @ConnectWireMock} has always had, on
+ * every Quarkus version, including before 4.1.
  * <p>
  * If instead you want a single holder class, anywhere in the test source tree, to activate WireMock for the
  * <strong>whole module</strong> &mdash; the common "register it once" pattern &mdash; use {@link ConnectWireMockGlobal}

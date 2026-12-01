@@ -42,9 +42,10 @@ class ScopeLeakTest {
         // "leaky-global-api" redirect applies here too even though this class never references the holder. This is
         // the intended holder-class pattern.
         //
-        // quarkusio/quarkus#58225 is not released yet (merged to Quarkus main only; declined for a 3.40 backport),
-        // so this assertion is skipped against any Quarkus version that doesn't have the fix, rather than failing
-        // CI. Remove this guard once the module's pinned Quarkus version includes it.
+        // quarkusio/quarkus#58225 is targeted for Quarkus 4.1 (milestone "4.1 - main") and not released yet;
+        // a 3.40 backport was declined. So this assertion is skipped against any Quarkus version that doesn't have
+        // the fix, rather than failing CI, and only exercises anything real via the ecosystem CI job against
+        // Quarkus main. Remove this guard once the module's pinned Quarkus version includes it.
         assumeTrue(quarkusDiscoversMetaAnnotationsOutsideTestClassHierarchy(),
                 "requires quarkusio/quarkus#58225, which is not yet in a Quarkus release");
 

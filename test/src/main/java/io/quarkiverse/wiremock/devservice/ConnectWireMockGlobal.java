@@ -29,6 +29,11 @@ import io.quarkus.test.common.WithTestResourceRepeatable;
  * <a href="https://github.com/quarkusio/quarkus/pull/58225">quarkusio/quarkus#58225</a>). Internally this carries
  * {@link TestResourceScope#GLOBAL}.
  * <p>
+ * <strong>Requires Quarkus 4.1 or later.</strong> On an earlier Quarkus version, placing this annotation on a holder
+ * class outside a test's own class hierarchy is silently ignored &mdash; no error, no WireMock, nothing injected
+ * &mdash; because that Quarkus version does not discover it there at all. On such a version, place
+ * {@link ConnectWireMock} directly on your test classes (or a base class they extend) instead.
+ * <p>
  * If instead you want {@code @ConnectWireMockGlobal}'s effects &mdash; in particular a {@code restClient()} redirect
  * &mdash; limited to the class(es) that actually carry the annotation, use {@link ConnectWireMock} instead. Mixing
  * the two in the same module is possible, but will very likely be confusing: most projects should pick one and use

@@ -140,6 +140,8 @@ quarkus.rest-client.my-api.url=http://localhost:${quarkus.wiremock.devservices.p
 
 If you'd rather register WireMock once for the *whole test module*, from a single, plain holder class that no test necessarily extends, use `@ConnectWireMockGlobal` instead. It supports the exact same `restClient` attribute and is repeatable the same way, but placing it on any class under `src/test/java` is enough to activate `WireMockServerConnectorGlobal` everywhere:
 
+IMPORTANT: `@ConnectWireMockGlobal` requires Quarkus *4.1 or later*. On an earlier version it is silently ignored when placed outside a test's own class hierarchy &mdash; no error, no WireMock, nothing injected. On such a version, place `@ConnectWireMock` directly on your test classes (or a base class they extend) instead.
+
 [source,java]
 ----
 @ConnectWireMockGlobal(restClient = "my-api") // <1>
