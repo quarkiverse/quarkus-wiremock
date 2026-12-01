@@ -61,3 +61,21 @@ jobs:
 
       - name: Build with Maven
         run: ./mvnw -B clean verify -Dno-format
+
+  container-image-it:
+    name: Container image integration tests (Docker Engine)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: 'maven'
+
+      # Runs the integration tests against the application packaged as a container image and started with
+      # `docker run`, to cover the host alias resolution (`host.docker.internal`) on plain Docker Engine, which
+      # is not exercised by the regular build job above.
+      - name: Build and test with Maven
+        run: ./mvnw -B clean verify -Dno-format -Dquarkus.container-image.build=true
