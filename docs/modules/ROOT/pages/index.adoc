@@ -133,6 +133,29 @@ If you'd rather configure this yourself (e.g. you need more control, or you're n
 quarkus.rest-client.my-api.url=http://localhost:${quarkus.wiremock.devservices.port}
 ----
 
+[[scoping-connectwiremock]]
+=== Registering WireMock for the whole module with `@ConnectWireMockGlobal`
+
+`@ConnectWireMock` only takes effect on the class(es) that actually carry it &mdash; directly, or by extending a base class that does, as in all the examples above.
+
+If you'd rather register WireMock once for the *whole test module*, from a single, plain holder class that no test necessarily extends, use `@ConnectWireMockGlobal` instead. It supports the exact same `restClient` attribute and is repeatable the same way, but placing it on any class under `src/test/java` is enough to activate `WireMockServerConnectorGlobal` everywhere:
+
+IMPORTANT: `@ConnectWireMockGlobal` requires Quarkus *4.1 or later*. On an earlier version it is silently ignored when placed outside a test's own class hierarchy &mdash; no error, no WireMock, nothing injected. On such a version, place `@ConnectWireMock` directly on your test classes (or a base class they extend) instead.
+
+[source,java]
+----
+@ConnectWireMockGlobal(restClient = "my-api") // <1>
+class WithWireMock {
+}
+
+class SomeResourceTest {
+    WireMock wiremock; // injected, even though this class never references WithWireMock
+}
+----
+<1> Every test class in the module shares a single application instance for `@ConnectWireMockGlobal`, the same as `@ConnectWireMock`; only the module-wide reach is switched on.
+
+Mixing `@ConnectWireMock` and `@ConnectWireMockGlobal` in the same module works, but is likely to be confusing; most projects should pick one and use it consistently.
+
 === Configuration retrieval
 
 This Quarkus extension exposes configuration keys via Java constants (`WireMockConfigKey`). By doing so, the config values can be accessed more easily:
